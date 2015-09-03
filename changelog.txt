@@ -10,7 +10,12 @@ Changelog Legend:
 
 ----
 
-() - 0.4
+(9/3/2014) - 0.5
+[!] Fix iTunes icon
+
+----
+
+(9/3/2015) - 0.4
 [+] Add filter to rel attribute: lsi_icon_rel_attribute
 [+] Add filter to title attribute: lsi_icon_title_attribute
 [+] Steam icon added
