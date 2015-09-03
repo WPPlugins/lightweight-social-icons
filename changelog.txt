@@ -10,6 +10,21 @@ Changelog Legend:
 
 ----
 
+() - 0.4
+[+] Add filter to rel attribute: lsi_icon_rel_attribute
+[+] Add filter to title attribute: lsi_icon_title_attribute
+[+] Steam icon added
+[+] Behance icon added
+[+] iTunes icon added
+[+] Yelp icon added
+[+] 500px icon added
+[+] AngelList icon added
+[+] Blog Lovin' icon added
+[+] Paper Plane (Newsletter) icon added
+[+] VK icon added
+
+----
+
 (5/9/2015) - 0.3
 [*] Add display:block to ul container
 [+] French translation added

@@ -83,6 +83,19 @@
 .lsicon-wordpress:before { content: '\e82e'; } /* '?' */
 .lsicon-youtube:before { content: '\e82f'; } /* '?' */
 .lsicon-youtube-squared:before { content: '\e830'; } /* '?' */
+.lsicon-itunes:before { content: '\e831'; } /* '?' */
+.lsicon-steam:before { content: '\e832'; } /* '?' */
+.lsicon-steam-squared:before { content: '\e833'; } /* '?' */
+.lsicon-behance:before { content: '\e834'; } /* '?' */
+.lsicon-behance-squared:before { content: '\e835'; } /* '?' */
+.lsicon-yelp:before { content: '\e836'; } /* '?' */
+.lsicon-twitch:before { content: '\e837'; } /* '?' */
+.lsicon-fivehundredpx:before { content: '\e838'; } /* '?' */
+.lsicon-angellist:before { content: '\e839'; } /* '?' */
+.lsicon-bloglovin-squared:before { content: '\e83a'; } /* '?' */
+.lsicon-bloglovin:before { content: '\e83b'; font-size:80%; } /* '?' */
+.lsicon-paper-plane:before { content: '\e83c'; } /* '?' */
+.lsicon-vkontakte:before { content: '\e83d'; } /* '?' */
 
 .lsi-social-icons {
 	margin: 0 !important;
@@ -118,9 +131,9 @@
 	font-weight: normal !important;
 	text-transform: none  !important;
 	speak: none;
-	-moz-transition: all 0.2s ease-in-out 0s;
-	-webkit-transition: all 0.2s ease-in-out 0s;
-	transition: all 0.2s ease-in-out 0s;
+	-moz-transition: background-color 0.2s ease-in-out 0s;
+	-webkit-transition: background-color 0.2s ease-in-out 0s;
+	transition: background-color 0.2s ease-in-out 0s;
 	-moz-box-sizing: content-box;
 	-webkit-box-sizing: content-box;
 	box-sizing: content-box;

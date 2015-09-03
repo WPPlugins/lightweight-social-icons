@@ -2,8 +2,8 @@
 /*
 Plugin Name: Lightweight Social Icons
 Plugin URI: http://generatepress.com/lightweight-social-icons
-Description: Add simple icon font social media buttons. Choose the order, colors, size and more for 30 different icons!
-Version: 0.3
+Description: Add simple icon font social media buttons. Choose the order, colors, size and more for 39 different icons!
+Version: 0.4
 Author: Thomas Usborne
 Author URI: http://edge22.com
 License: GNU General Public License v2 or later
@@ -95,20 +95,19 @@ class lsi_Widget extends WP_Widget {
 				else:
 					$the_value = esc_url( $value );
 				endif;
-
-				if ( !empty( $tooltip ) ) :
-					$show_tooltip = 'tooltip';
-				else :
-					$show_tooltip = '';
-				endif;
+				
+				$show_tooltip = ( ! empty( $tooltip ) ) ? 'tooltip' : '';
+				$rel_attribute = apply_filters( 'lsi_icon_rel_attribute','rel="nofollow"' );
+				$title_attribute = apply_filters( 'lsi_icon_title_attribute','title="' . $options[$name]['name'] . '"' );
 				
 				$output .= sprintf( 
-					'<li class="lsi-social-%4$s"><a class="%5$s" rel="nofollow" title="%1$s" href="%2$s" %3$s><i class="lsicon lsicon-%4$s"></i></a></li>',
-					$options[$name]['name'],
+					'<li class="lsi-social-%3$s"><a class="%4$s" %5$s %6$s href="%1$s" %2$s><i class="lsicon lsicon-%3$s"></i></a></li>',
 					$the_value,
 					$new_window,
 					$name,
-					$show_tooltip
+					$show_tooltip,
+					$rel_attribute,
+					$title_attribute
 				);
 
 			endif;
@@ -117,7 +116,7 @@ class lsi_Widget extends WP_Widget {
 			printf( 
 				'<ul class="lsi-social-icons icon-set-%1$s">%2$s</ul>', 
 				$unique_id,
-				$output 
+				apply_filters( 'lsi_icon_output', $output )
 			);
 		endif;
 		
@@ -531,10 +530,6 @@ function lsi_icons() {
 			'id' => 'email',
 			'name' => __( 'Contact', 'lsi' )
 		),
-		// 'contact_page' => array(
-			// 'id' => 'contact',
-			// 'name' => __( 'Contact Page', 'lsi' )
-		// ),
 		'rss' => array(
 			'id' => 'rss',
 			'name' => __( 'RSS', 'lsi' )
@@ -622,6 +617,42 @@ function lsi_icons() {
 		'dropbox' => array(
 			'id' => 'dropbox',
 			'name' => __( 'Dropbox', 'lsi' )
+		),
+		'steam' => array(
+			'id' => 'steam',
+			'name' => __( 'Steam', 'lsi' )
+		),
+		'behance' => array(
+			'id' => 'behance',
+			'name' => __( 'Behance', 'lsi' )
+		),
+		'yelp' => array(
+			'id' => 'yelp',
+			'name' => __( 'Yelp', 'lsi' )
+		),
+		'twitch' => array(
+			'id' => 'twitch',
+			'name' => __( 'Twitch', 'lsi' )
+		),
+		'fivehundredpx' => array(
+			'id' => 'fivehundredpx',
+			'name' => __( '500px', 'lsi' )
+		),
+		'angellist' => array(
+			'id' => 'angellist',
+			'name' => __( 'AngelList', 'lsi' )
+		),
+		'bloglovin' => array(
+			'id' => 'bloglovin',
+			'name' => __( "Blog Lovin'", 'lsi' )
+		),
+		'paper-plane' => array(
+			'id' => 'paper-plane',
+			'name' => __( "Newsletter", 'lsi' )
+		),
+		'vkontakte' => array(
+			'id' => 'vkontakte',
+			'name' => __( "VK", 'lsi' )
 		)
 	);
 		

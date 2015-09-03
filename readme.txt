@@ -2,13 +2,13 @@
 Contributors: edge22
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=UVPTY2ZJA68S6
 Tags: social icons, social media, social networking, social profiles, social icon widget
-Requires at least: 3.5
-Tested up to: 4.2.2
-Stable tag: 0.3
+Requires at least: 4.0
+Tested up to: 4.3
+Stable tag: 0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Looking to add simple social icons to your widget areas? Choose the size and color of your icons, and then choose from 30 different social profiles.
+Looking to add simple social icons to your widget areas? Choose the size and color of your icons, and then choose from 39 different social profiles.
 
 == Description ==
 
@@ -63,6 +63,15 @@ Check out GeneratePress, our awesome WordPress theme! (http://wordpress.org/them
 * Stack Overflow
 * WordPress
 * Dropbox
+* Steam
+* Behance
+* iTunes
+* Yelp
+* 500px
+* AngelList
+* Blog Lovin'
+* Paper Plane (Newsletter)
+* VK
 
 == Installation ==
 
@@ -124,6 +133,19 @@ It allows you to add the widget to an arbitrary widget area, and then you can ca
 
 == Changelog ==
 
+= 0.4 =
+* Add filter to rel attribute: lsi_icon_rel_attribute
+* Add filter to title attribute: lsi_icon_title_attribute
+* Steam icon added
+* Behance icon added
+* iTunes icon added
+* Yelp icon added
+* 500px icon added
+* AngelList icon added
+* Blog Lovin' icon added
+* Paper Plane (newsletter) icon added
+* VK icon added
+
 = 0.3 =
 * Add display:block to ul container
 * French translation added
@@ -138,6 +160,19 @@ It allows you to add the widget to an arbitrary widget area, and then you can ca
 * Initial release
 
 == Upgrade Notice ==
+
+= 0.4 =
+* Add filter to rel attribute: lsi_icon_rel_attribute
+* Add filter to title attribute: lsi_icon_title_attribute
+* Steam icon added
+* Behance icon added
+* iTunes icon added
+* Yelp icon added
+* 500px icon added
+* AngelList icon added
+* Blog Lovin' icon added
+* Paper Plane (newsletter) icon added
+* VK icon added
 
 = 0.3 =
 * Add display:block to ul container
