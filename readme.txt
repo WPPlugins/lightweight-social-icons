@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: social icons, social media, social networking, social profiles, social icon widget
 Requires at least: 4.0
 Tested up to: 4.3
-Stable tag: 0.6
+Stable tag: 0.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,9 @@ It allows you to add the widget to an arbitrary widget area, and then you can ca
 
 == Changelog ==
 
+= 0.7 =
+* Fix warning
+
 = 0.6 =
 * Allow addition of new icons via lsi_icons_defaults filter
 
@@ -166,6 +169,9 @@ It allows you to add the widget to an arbitrary widget area, and then you can ca
 * Initial release
 
 == Upgrade Notice ==
+
+= 0.7 =
+* Fix warning
 
 = 0.6 =
 * Allow addition of new icons via lsi_icons_defaults filter
