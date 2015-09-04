@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: social icons, social media, social networking, social profiles, social icon widget
 Requires at least: 4.0
 Tested up to: 4.3
-Stable tag: 0.5
+Stable tag: 0.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -129,9 +129,12 @@ It allows you to add the widget to an arbitrary widget area, and then you can ca
 
 1. Set your options and choose which social profiles you want to show off.
 2. All of the icons in a widget with tooltips enabled.
-3. Smaller icons with a different color.
+3. Icons with a different color.
 
 == Changelog ==
+
+= 0.6 =
+* Allow addition of new icons via lsi_icons_defaults filter
 
 = 0.5 =
 * Fix iTunes icon
@@ -163,6 +166,9 @@ It allows you to add the widget to an arbitrary widget area, and then you can ca
 * Initial release
 
 == Upgrade Notice ==
+
+= 0.6 =
+* Allow addition of new icons via lsi_icons_defaults filter
 
 = 0.5 =
 * Fix iTunes icon

@@ -3,7 +3,7 @@
 Plugin Name: Lightweight Social Icons
 Plugin URI: http://generatepress.com/lightweight-social-icons
 Description: Add simple icon font social media buttons. Choose the order, colors, size and more for 39 different icons!
-Version: 0.5
+Version: 0.6
 Author: Thomas Usborne
 Author URI: http://edge22.com
 License: GNU General Public License v2 or later
@@ -496,7 +496,7 @@ function lsi_option_defaults()
  * Set the default widget icons
  * @since 0.1
  */
-function lsi_icons() {
+function lsi_icons( $options ) {
 	$options = array (
 		'facebook' => array(
 			'id' => 'facebook',
