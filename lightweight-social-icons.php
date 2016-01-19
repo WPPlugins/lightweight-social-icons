@@ -2,8 +2,8 @@
 /*
 Plugin Name: Lightweight Social Icons
 Plugin URI: http://generatepress.com/lightweight-social-icons
-Description: Add simple icon font social media buttons. Choose the order, colors, size and more for 39 different icons!
-Version: 0.7
+Description: Add simple icon font social media buttons. Choose the order, colors, size and more for 42 different icons!
+Version: 0.8
 Author: Thomas Usborne
 Author URI: http://edge22.com
 License: GNU General Public License v2 or later
@@ -99,15 +99,17 @@ class lsi_Widget extends WP_Widget {
 				$show_tooltip = ( ! empty( $tooltip ) ) ? 'tooltip' : '';
 				$rel_attribute = apply_filters( 'lsi_icon_rel_attribute','rel="nofollow"' );
 				$title_attribute = apply_filters( 'lsi_icon_title_attribute','title="' . $options[$name]['name'] . '"' );
+				$accessibility = apply_filters( 'lsi_icon_aria_attribute','aria-label="' . $options[$name]['name'] . '"' );
 				
 				$output .= sprintf( 
-					'<li class="lsi-social-%3$s"><a class="%4$s" %5$s %6$s href="%1$s" %2$s><i class="lsicon lsicon-%3$s"></i></a></li>',
+					'<li class="lsi-social-%3$s"><a class="%4$s" %5$s %6$s %7$s href="%1$s" %2$s><i class="lsicon lsicon-%3$s"></i></a></li>',
 					$the_value,
-					$new_window,
+					'email' == $name ? '' : $new_window,
 					$name,
 					$show_tooltip,
 					$rel_attribute,
-					$title_attribute
+					$title_attribute,
+					$accessibility
 				);
 
 			endif;
@@ -174,6 +176,8 @@ class lsi_Widget extends WP_Widget {
 		}
 			
 		$instance = wp_parse_args( (array) $instance, $defaults );
+		
+		$id = $this->id;
 		
 		?>
 		<p>
@@ -254,7 +258,7 @@ class lsi_Widget extends WP_Widget {
 			<?php esc_html_e( 'Alignment', 'lsi' ); ?>
 		</p>
 		<div class="lsi-divider"></div>
-		<div class="social-icon-fields">
+		<ul class="social-icon-fields">
 		<?php 
 		$count = 0;
 		foreach ( $options as $option ) {
@@ -262,20 +266,38 @@ class lsi_Widget extends WP_Widget {
 			$input = 'input' . $count++;
 			$select = 'select' . $count++;
 			?>
-			<div class="lsi-container">
+			<li class="lsi-container">
 				<select class="left choose-icon" name="<?php echo $this->get_field_name( $select );?>" id="<?php echo $this->get_field_id( $select );?>">
 					<option value=""></option>
 					<?php foreach ( $options as $option ) {  ?>
 						<option value="<?php echo $option['id']; ?>" <?php selected( $instance[$select], $option['id'] ); ?>><?php echo $option['name']; ?></option>
 					<?php } ?>
 				</select>
-				
 				<input class="widefat right social-item" id="<?php echo $this->get_field_id( $input ); ?>" name="<?php echo $this->get_field_name( $input ); ?>" type="text" value="<?php echo esc_attr( $instance[$input] ); ?>">
-			</div>
+				
+			</li>
 		<?php
 		}
 		?>
-		</div>
+			<span style="float:right;font-size: 90%;padding-top:3px;">
+				Developed by: <a href="https://generatepress.com/?utm_source=lsi&utm_medium=plugin&utm_campaign=Lightweight%20Social%20Icons
+" target="_blank">GeneratePress</a>
+			</span>
+			<button onclick="event.preventDefault();lsiAddIcon(this)" class="button add-lsi-row <?php echo $id;?>" data-id="<?php echo $id;?>" style="margin-bottom:10px;"><?php _e( 'Add Icon','lsi' ); ?></button>
+		</ul>
+		<script>
+			jQuery(document).ready(function () {
+				jQuery( '.social-item' ).each( function( index ) {
+					if( ! jQuery(this).val() ) {
+						jQuery( this ).parent().hide();
+					}
+				});
+			});
+
+			function lsiAddIcon(elem) {
+			   jQuery( elem ).siblings('li:hidden:first').show();
+			}
+		</script>
 		<?php
 	}
 
@@ -351,7 +373,6 @@ class lsi_Widget extends WP_Widget {
 		 if ( 'widgets.php' != $hook ) {
 			return;
 		}
-		
 		wp_enqueue_style( 'wp-color-picker' );        
 		wp_enqueue_script( 'wp-color-picker' ); 
 		wp_enqueue_script( 'lsi-script', plugin_dir_url( __FILE__ ) . 'js/scripts.js', array('jquery'), '1.0', true );
@@ -386,10 +407,11 @@ class lsi_Widget extends WP_Widget {
 				lsi_updateColorPickers();  
 				
 				$(document).ajaxSuccess(function(e, xhr, settings) {
-
-					if(settings.data.search('action=save-widget') != -1 ) { 
-						$('.color-field .wp-picker-container').remove();    
-						lsi_updateColorPickers();       
+					if (typeof settings.data.search !== 'undefined' && $.isFunction(settings.data.search)) {
+						if(settings.data.search('action=save-widget') != -1 ) { 
+							$('.color-field .wp-picker-container').remove();    
+							lsi_updateColorPickers();       
+						}
 					}
 				});
 			});
@@ -445,15 +467,14 @@ class lsi_Widget extends WP_Widget {
 				}
 				lsi_updatePlaceholders();   
 				$(document).ajaxSuccess(function(e, xhr, settings) {
-
-					if(settings.data.search('action=save-widget') != -1 ) {  
-						lsi_updatePlaceholders();       
+					if (typeof settings.data.search !== 'undefined' && $.isFunction(settings.data.search)) {
+						if(settings.data.search('action=save-widget') != -1 ) {  
+							lsi_updatePlaceholders();       
+						}
 					}
 				});
 				
 				$( document ).on( 'widget-added widget-updated', lsi_updatePlaceholders );
-				
-				
 			});
 		</script>
 		<?php
@@ -498,13 +519,73 @@ function lsi_option_defaults()
  */
 function lsi_icons( $options = '' ) {
 	$options = array (
+		'fivehundredpx' => array(
+			'id' => 'fivehundredpx',
+			'name' => __( '500px', 'lsi' )
+		),
+		'angellist' => array(
+			'id' => 'angellist',
+			'name' => __( 'AngelList', 'lsi' )
+		),
+		'bandcamp' => array(
+			'id' => 'bandcamp',
+			'name' => __( 'Bandcamp', 'lsi' )
+		),
+		'behance' => array(
+			'id' => 'behance',
+			'name' => __( 'Behance', 'lsi' )
+		),
+		'bitbucket' => array(
+			'id' => 'bitbucket',
+			'name' => __( 'BitBucket', 'lsi' )
+		),
+		'bloglovin' => array(
+			'id' => 'bloglovin',
+			'name' => __( "Blog Lovin'", 'lsi' )
+		),
+		'codepen' => array(
+			'id' => 'codepen',
+			'name' => __( 'Codepen', 'lsi' )
+		),
+		'email' => array(
+			'id' => 'email',
+			'name' => __( 'Contact', 'lsi' )
+		),
+		'delicious' => array(
+			'id' => 'delicious',
+			'name' => __( 'Delicious', 'lsi' )
+		),
+		'deviantart' => array(
+			'id' => 'deviantart',
+			'name' => __( 'DeviantArt', 'lsi' )
+		),
+		'digg' => array(
+			'id' => 'digg',
+			'name' => __( 'Digg', 'lsi' )
+		),
+		'dribbble' => array(
+			'id' => 'dribbble',
+			'name' => __( 'Dribbble', 'lsi' )
+		),
+		'dropbox' => array(
+			'id' => 'dropbox',
+			'name' => __( 'Dropbox', 'lsi' )
+		),
 		'facebook' => array(
 			'id' => 'facebook',
 			'name' => __( 'Facebook', 'lsi' )
 		),
-		'twitter' => array(
-			'id' => 'twitter',
-			'name' => __( 'Twitter', 'lsi' )
+		'flickr' => array(
+			'id' => 'flickr',
+			'name' => __( 'Flickr', 'lsi' )
+		),
+		'foursquare' => array(
+			'id' => 'foursquare',
+			'name' => __( 'Foursquare', 'lsi' )
+		),
+		'github' => array(
+			'id' => 'github',
+			'name' => __( 'Github', 'lsi' )
 		),
 		'gplus' => array(
 			'id' => 'gplus',
@@ -514,25 +595,57 @@ function lsi_icons( $options = '' ) {
 			'id' => 'instagram',
 			'name' => __( 'Instagram', 'lsi' )
 		),
+		'itunes' => array(
+			'id' => 'itunes',
+			'name' => __( 'iTunes', 'lsi' )
+		),
+		'jsfiddle' => array(
+			'id' => 'jsfiddle',
+			'name' => __( 'JSFiddle', 'lsi' )
+		),
 		'linkedin' => array(
 			'id' => 'linkedin',
 			'name' => __( 'LinkedIn', 'lsi' )
+		),
+		'paper-plane' => array(
+			'id' => 'paper-plane',
+			'name' => __( "Newsletter", 'lsi' )
+		),
+		'phone' => array(
+			'id' => 'phone',
+			'name' => __( 'Phone', 'lsi' )
 		),
 		'pinterest' => array(
 			'id' => 'pinterest',
 			'name' => __( 'Pinterest', 'lsi' )
 		),
-		'flickr' => array(
-			'id' => 'flickr',
-			'name' => __( 'Flickr', 'lsi' )
-		),
-		'email' => array(
-			'id' => 'email',
-			'name' => __( 'Contact', 'lsi' )
+		'reddit' => array(
+			'id' => 'reddit',
+			'name' => __( 'Reddit', 'lsi' )
 		),
 		'rss' => array(
 			'id' => 'rss',
 			'name' => __( 'RSS', 'lsi' )
+		),
+		'skype' => array(
+			'id' => 'skype',
+			'name' => __( 'Skype', 'lsi' )
+		),
+		'soundcloud' => array(
+			'id' => 'soundcloud',
+			'name' => __( 'Soundcloud', 'lsi' )
+		),
+		'spotify' => array(
+			'id' => 'spotify',
+			'name' => __( 'Spotify', 'lsi' )
+		),
+		'stackoverflow' => array(
+			'id' => 'stackoverflow',
+			'name' => __( 'Stack Overflow', 'lsi' )
+		),
+		'steam' => array(
+			'id' => 'steam',
+			'name' => __( 'Steam', 'lsi' )
 		),
 		'stumbleupon' => array(
 			'id' => 'stumbleupon',
@@ -542,124 +655,45 @@ function lsi_icons( $options = '' ) {
 			'id' => 'tumblr',
 			'name' => __( 'Tumblr', 'lsi' )
 		),
+		'twitch' => array(
+			'id' => 'twitch',
+			'name' => __( 'Twitch', 'lsi' )
+		),
+		'twitter' => array(
+			'id' => 'twitter',
+			'name' => __( 'Twitter', 'lsi' )
+		),
 		'vimeo' => array(
 			'id' => 'vimeo',
 			'name' => __( 'Vimeo', 'lsi' )
-		),
-		'youtube' => array(
-			'id' => 'youtube',
-			'name' => __( 'YouTube', 'lsi' )
-		),
-		'github' => array(
-			'id' => 'github',
-			'name' => __( 'Github', 'lsi' )
-		),
-		'soundcloud' => array(
-			'id' => 'soundcloud',
-			'name' => __( 'Soundcloud', 'lsi' )
-		),
-		'deviantart' => array(
-			'id' => 'deviantart',
-			'name' => __( 'DeviantArt', 'lsi' )
-		),
-		'phone' => array(
-			'id' => 'phone',
-			'name' => __( 'Phone', 'lsi' )
-		),
-		'skype' => array(
-			'id' => 'skype',
-			'name' => __( 'Skype', 'lsi' )
-		),
-		'dribbble' => array(
-			'id' => 'dribbble',
-			'name' => __( 'Dribbble', 'lsi' )
-		),
-		'foursquare' => array(
-			'id' => 'foursquare',
-			'name' => __( 'Foursquare', 'lsi' )
-		),
-		'reddit' => array(
-			'id' => 'reddit',
-			'name' => __( 'Reddit', 'lsi' )
-		),
-		'spotify' => array(
-			'id' => 'spotify',
-			'name' => __( 'Spotify', 'lsi' )
-		),
-		'digg' => array(
-			'id' => 'digg',
-			'name' => __( 'Digg', 'lsi' )
 		),
 		'vine' => array(
 			'id' => 'vine',
 			'name' => __( 'Vine', 'lsi' )
 		),
-		'codepen' => array(
-			'id' => 'codepen',
-			'name' => __( 'Codepen', 'lsi' )
-		),
-		'delicious' => array(
-			'id' => 'delicious',
-			'name' => __( 'Delicious', 'lsi' )
-		),
-		'jsfiddle' => array(
-			'id' => 'jsfiddle',
-			'name' => __( 'JSFiddle', 'lsi' )
-		),
-		'stackoverflow' => array(
-			'id' => 'stackoverflow',
-			'name' => __( 'Stack Overflow', 'lsi' )
+		'vkontakte' => array(
+			'id' => 'vkontakte',
+			'name' => __( "VK", 'lsi' )
 		),
 		'wordpress' => array(
 			'id' => 'wordpress',
 			'name' => __( 'WordPress', 'lsi' )
 		),
-		'dropbox' => array(
-			'id' => 'dropbox',
-			'name' => __( 'Dropbox', 'lsi' )
-		),
-		'steam' => array(
-			'id' => 'steam',
-			'name' => __( 'Steam', 'lsi' )
-		),
-		'behance' => array(
-			'id' => 'behance',
-			'name' => __( 'Behance', 'lsi' )
-		),
-		'itunes' => array(
-			'id' => 'itunes',
-			'name' => __( 'iTunes', 'lsi' )
+		'xing' => array(
+			'id' => 'xing',
+			'name' => __( 'Xing', 'lsi' )
 		),
 		'yelp' => array(
 			'id' => 'yelp',
 			'name' => __( 'Yelp', 'lsi' )
 		),
-		'twitch' => array(
-			'id' => 'twitch',
-			'name' => __( 'Twitch', 'lsi' )
-		),
-		'fivehundredpx' => array(
-			'id' => 'fivehundredpx',
-			'name' => __( '500px', 'lsi' )
-		),
-		'angellist' => array(
-			'id' => 'angellist',
-			'name' => __( 'AngelList', 'lsi' )
-		),
-		'bloglovin' => array(
-			'id' => 'bloglovin',
-			'name' => __( "Blog Lovin'", 'lsi' )
-		),
-		'paper-plane' => array(
-			'id' => 'paper-plane',
-			'name' => __( "Newsletter", 'lsi' )
-		),
-		'vkontakte' => array(
-			'id' => 'vkontakte',
-			'name' => __( "VK", 'lsi' )
+		'youtube' => array(
+			'id' => 'youtube',
+			'name' => __( 'YouTube', 'lsi' )
 		)
 	);
-		
+	
+
 	return apply_filters( 'lsi_icons_defaults', $options );
 }
 

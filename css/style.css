@@ -96,6 +96,9 @@
 .lsicon-bloglovin:before { content: '\e83b'; font-size:80%; } /* '?' */
 .lsicon-paper-plane:before { content: '\e83c'; } /* '?' */
 .lsicon-vkontakte:before { content: '\e83d'; } /* '?' */
+.lsicon-bitbucket:before { content: '\e83e'; } /* '?' */
+.lsicon-bandcamp:before { content: '\e83f'; } /* '?' */
+.lsicon-xing:before { content: '\e840'; } /* '?' */
 
 .lsi-social-icons {
 	margin: 0 !important;

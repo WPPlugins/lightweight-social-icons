@@ -3,12 +3,12 @@ Contributors: edge22
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=UVPTY2ZJA68S6
 Tags: social icons, social media, social networking, social profiles, social icon widget
 Requires at least: 4.0
-Tested up to: 4.3
-Stable tag: 0.7
+Tested up to: 4.5
+Stable tag: 0.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Looking to add simple social icons to your widget areas? Choose the size and color of your icons, and then choose from 39 different social profiles.
+Looking to add simple social icons to your widget areas? Choose the size and color of your icons, and then choose from 42 different social profiles.
 
 == Description ==
 
@@ -72,6 +72,9 @@ Check out GeneratePress, our awesome WordPress theme! (http://wordpress.org/them
 * Blog Lovin'
 * Paper Plane (Newsletter)
 * VK
+* Xing
+* Bandcamp
+* BitBucket
 
 == Installation ==
 
@@ -133,6 +136,15 @@ It allows you to add the widget to an arbitrary widget area, and then you can ca
 
 == Changelog ==
 
+= 0.8 =
+* Fix incompatibility with Custom Sidebars plugin
+* Hide empty fields by default - click "Add Icon" button to show more fields
+* Alphabetize list of icons
+* Disable open in new window with email/contact button
+* New icon: Xing
+* New icon: Bandcamp
+* New icon: BitBucket
+
 = 0.7 =
 * Fix warning
 
@@ -169,6 +181,15 @@ It allows you to add the widget to an arbitrary widget area, and then you can ca
 * Initial release
 
 == Upgrade Notice ==
+
+= 0.8 =
+* Fix incompatibility with Custom Sidebars plugin
+* Hide empty fields by default - click "Add Icon" button to show more fields
+* Alphabetize list of icons
+* Disable open in new window with email/contact button
+* New icon: Xing
+* New icon: Bandcamp
+* New icon: BitBucket
 
 = 0.7 =
 * Fix warning
